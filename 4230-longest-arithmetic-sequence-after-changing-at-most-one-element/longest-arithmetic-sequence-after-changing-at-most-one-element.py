@@ -5,18 +5,25 @@ class Solution:
         if n <= 3:
             return n
 
+        left = [2] * n
+        right = [2] * n
+
+        left[0] = 1
+        right[n-1] = 1
+
         result = 3
-        length = 2
 
         for i in range(2, n):
             if nums[i] - nums[i-1] == nums[i-1] - nums[i-2]:
-                length += 1
-            else:
-                length = 2
+                left[i] = left[i-1] + 1
 
-            result = max(result, min(n, length + 1))
+            result = max(result, min(n, left[i] + 1))
 
-        for i in range(1, n-1): 
+        for i in range(n-3, -1, -1):
+            if nums[i+1] - nums[i] == nums[i+2] - nums[i+1]:
+                right[i] = right[i+1] + 1
+
+        for i in range(1, n-1):
             gap = nums[i+1] - nums[i-1]
 
             if gap % 2 != 0:
@@ -24,24 +31,14 @@ class Solution:
 
             d = gap // 2
 
-            if nums[i] - nums[i-1] == d:
-                continue
+            l = r = 1
 
-            left = 1
+            if i >= 2 and nums[i-1] - nums[i-2] == d:
+                l = left[i-1]
 
-            for j in range(i-1, 0, -1):  
-                if nums[j] - nums[j-1] == d:
-                    left += 1
-                else:
-                    break  
+            if i + 2 < n and nums[i+2] - nums[i+1] == d:
+                r = right[i+1]
 
-            right = 1
-
-            for j in range(i+1, n-1):  
-                if nums[j+1] - nums[j] == d:
-                    right += 1
-                else:
-                    break 
-            result = max(result, left + right + 1)
+            result = max(result, l + r + 1)
 
         return result
