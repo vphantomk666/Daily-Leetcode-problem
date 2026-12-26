@@ -1,17 +1,8 @@
 class Solution:
     def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
-        bulbs.sort()
-        res = []
+        mp = defaultdict(int)
 
         for bulb in bulbs:
-            if res and res[-1] == bulb:
-                res.pop()
-            else:
-                res.append(bulb)
+            mp[bulb] ^= 1
 
-        return res
-            
-        
-            
-
-
+        return sorted(b for b in mp if mp[b])
